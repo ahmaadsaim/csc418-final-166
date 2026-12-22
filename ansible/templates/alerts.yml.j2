@@ -1,0 +1,20 @@
+groups:
+  - name: shopcalc-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="shopcalc"} == 0
+        for: {{ alert_duration }}
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopCalc application is unavailable"
+          description: "The ShopCalc target {{ app_target }} has been unreachable for at least {{ alert_duration }}."
+
+      - alert: HighCPU
+        expr: (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node_exporter",mode="idle"}[5m]))) * 100 > {{ cpu_threshold }}
+        for: {{ alert_duration }}
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage has exceeded {{ cpu_threshold }}% for at least {{ alert_duration }}."
