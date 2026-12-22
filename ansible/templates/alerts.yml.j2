@@ -16,5 +16,5 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "High CPU usage on {{ $labels.instance }}"
+          summary: "High CPU usage on {% raw %}{{ $labels.instance }}{% endraw %}"
           description: "CPU usage has exceeded {{ cpu_threshold }}% for at least {{ alert_duration }}."
