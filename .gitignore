@@ -1,0 +1,5 @@
+# Maven build output
+target/
+
+# macOS files
+.DS_Store
